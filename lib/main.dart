@@ -1,20 +1,30 @@
-import 'package:code_apk/CurrencyConverterscreen.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:code_apk/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
+import 'auth_checker.dart';
 
-void main(){
-  runApp(const MyCurrencyConverterApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const MyApp());
 }
 
-class MyCurrencyConverterApp extends StatelessWidget {
-  const MyCurrencyConverterApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-      title: ("Currency Converter App"),
-      home: Currencyconverterscreen(),
+      title: 'Email Authentication',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
+      ),
+      home: const AuthChecker(),
     );
   }
 }
